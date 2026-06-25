@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Website Detector</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Phishing Detector</h2>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="#">Scanner</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+
+        <h1>PHISHING WEBSITE DETECTOR</h1>
+
+        <p>Protect yourself from fake and malicious websites.</p>
+
+        <form action="/scan" method="POST" class="scanner-box">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter Website URL"
+                required>
+
+            <button type="submit">
+                Scan Website
+            </button>
+
+        </form>
+
+        {% if result %}
+
+<div class="result-card {{ card_class }}">
+
+    <h2>{{ result }}</h2>
+
+    <h3>Website: {{ url }}</h3>
+
+    <br>
+
+    <h2>Risk Score: {{ risk }}%</h2>
+
+    <div class="progress">
+
+        <div class="progress-bar" style="width: {{ risk }}%;"></div>
+
+    </div>
+
+    <br>
+
+    {% if risk <= 20 %}
+        <h3 style="color:green;">🟢 Low Risk</h3>
+
+    {% elif risk <= 50 %}
+        <h3 style="color:orange;">🟡 Medium Risk</h3>
+
+    {% else %}
+        <h3 style="color:red;">🔴 High Risk</h3>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+    </section>
+
+    <section class="features">
+
+        <div class="card">
+            <h2>Fast Detection</h2>
+            <p>
+                Analyze website URLs quickly and efficiently.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Secure Browsing</h2>
+            <p>
+                Stay protected from phishing and malicious websites.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Cyber Awareness</h2>
+            <p>
+                Learn how to identify and avoid online scams.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>
+            © 2026 Phishing Website Detector |
+            Developed by Raj Vishnu Dasani
+        </p>
+    </footer>
+
+</body>
+</html>
